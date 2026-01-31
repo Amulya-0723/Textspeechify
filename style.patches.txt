@@ -1,0 +1,190 @@
+<<<<<<< body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f7f9fc;
+    color: #1a1a1a;
+    line-height: 1.6;
+}
+=======
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #e0e0e0;
+    line-height: 1.6;
+    backdrop-filter: blur(10px);
+    overflow-x: hidden;
+    transition: background-color 0.5s ease;
+}
+```
+
+``` 
+<<<<<<< /* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #0066ff 0%, #6a5ae0 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+=======
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #0066ff 0%, #6a5ae0 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+```
+
+``` 
+<<<<<<< /* Services Section */
+.services-section {
+    padding: 80px 20px;
+    background: white;
+}
+=======
+/* Services Section */
+.services-section {
+    padding: 80px 20px;
+    background: transparent;
+}
+
+/* Neon glow borders */
+.neon-border-blue {
+    border: 2px solid #4FACFE;
+    box-shadow:
+        0 0 5px #4FACFE,
+        0 0 10px #4FACFE,
+        0 0 15px #4FACFE,
+        0 0 20px #6c74ff,
+        0 0 30px #6c74ff;
+}
+
+.neon-border-purple {
+    border: 2px solid #BA68C8;
+    box-shadow:
+        0 0 5px #BA68C8,
+        0 0 10px #BA68C8,
+        0 0 15px #BA68C8,
+        0 0 20px #aa55ff,
+        0 0 30px #aa55ff;
+}
+```
+
+``` 
+<<<<<<< .service-card {
+    background: white;
+    border-radius: 15px;
+    padding: 40px 30px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    margin-bottom: 30px;
+}
+=======
+.service-card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 25px;
+    padding: 40px 30px;
+    box-shadow:
+        0 0 15px rgba(108,122,255,0.5),
+        inset 0 0 10px rgba(108,122,255,0.3);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin-bottom: 30px;
+}
+
+/* Animating gradient background on cards */
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(270deg, #6c74ff, #aa55ff, #6c74ff, #aa55ff);
+    background-size: 400% 400%;
+    filter: blur(40px);
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+    animation: gradientShift 15s ease infinite;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+@keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Hover lift effect with glowing borders */
+.service-card:hover {
+    transform: translateY(-15px);
+    box-shadow:
+        0 0 30px #6c74ff,
+        0 0 40px #aa55ff,
+        0 0 50px #6c74ff,
+        0 0 60px #aa55ff;
+    z-index: 10;
+    border: 2px solid #aa55ff;
+}
+
+/* Icon sparkle effect */
+.service-icon {
+    font-size: 4em;
+    color: #cfcfff;
+    position: relative;
+    z-index: 10;
+}
+
+.service-icon::after {
+    content: "\\2728"; /* sparkle emoji */
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 1.5em;
+    color: #ffffff;
+    opacity: 0.7;
+    animation: sparkle 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes sparkle {
+    0% {opacity: 0.3; transform: scale(0.9);}
+    100% {opacity: 1; transform: scale(1.1);}
+}
+
+/* Distinctive top border on each card */
+.service-card:nth-child(1) {
+    border-top: 6px solid #4FACFE; /* Blue */
+}
+
+.service-card:nth-child(2) {
+    border-top: 6px solid #BA68C8; /* Purple */
+}
+
+.service-card:nth-child(3) {
+    border-top: 6px solid #1DE9B6; /* Teal */
+}
+```
+
+I will continue creating the rest of the patches in subsequent steps if you confirm this approach is good. Would you like me to continue with these incremental patch style changes?

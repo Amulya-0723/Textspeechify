@@ -1,0 +1,487 @@
+/* Global Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+    color: #e0e0e0;
+    line-height: 1.6;
+    backdrop-filter: blur(10px);
+    overflow-x: hidden;
+    transition: background-color 0.5s ease;
+}
+
+/* Hero Section */
+.hero {
+    background: linear-gradient(135deg, #0066ff 0%, #6a5ae0 100%);
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Glassmorphism Card Style */
+.glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-logo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.hero-title {
+    font-size: 3.5em;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.hero-tagline {
+    font-size: 1.5em;
+    margin-bottom: 40px;
+    opacity: 0.9;
+}
+
+.cta-button {
+    background: white;
+    color: #0066ff;
+    border: none;
+    padding: 15px 40px;
+    font-size: 1.2em;
+    font-weight: 600;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+}
+
+.wave-divider {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave-divider svg {
+    position: relative;
+    display: block;
+    width: calc(100% + 1.3px);
+    height: 120px;
+}
+
+/* Services Section */
+.services-section {
+    padding: 80px 20px;
+    background: transparent;
+}
+
+.services-section .container {
+    max-width: 1200px;
+}
+
+.service-card {
+    background: rgba(0,0,0,0.25);
+    border-radius: 25px;
+    padding: 40px 30px;
+    box-shadow:
+        0 0 15px rgba(108,122,255,0.5),
+        inset 0 0 10px rgba(108,122,255,0.3);
+    text-align: center;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    margin-bottom: 30px;
+}
+
+/* Animating gradient background on cards */
+.service-card::before {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(270deg, #6c74ff, #aa55ff, #6c74ff, #aa55ff);
+    background-size: 400% 400%;
+    filter: blur(40px);
+    opacity: 0.7;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+    animation: gradientShift 15s ease infinite;
+}
+
+.service-card:hover::before {
+    opacity: 1;
+}
+
+@keyframes gradientShift {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* Hover lift effect with glowing borders */
+.service-card:hover {
+    transform: translateY(-15px);
+    box-shadow:
+        0 0 30px #6c74ff,
+        0 0 40px #aa55ff,
+        0 0 50px #6c74ff,
+        0 0 60px #aa55ff;
+    z-index: 10;
+    border: 2px solid #aa55ff;
+}
+
+/* Icon sparkle effect */
+.service-icon {
+    font-size: 4em;
+    color: #cfcfff;
+    position: relative;
+    z-index: 10;
+}
+
+.service-icon::after {
+    content: "\\2728"; /* sparkle emoji */
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    font-size: 1.5em;
+    color: #ffffff;
+    opacity: 0.7;
+    animation: sparkle 1.5s infinite alternate ease-in-out;
+}
+
+@keyframes sparkle {
+    0% {opacity: 0.3; transform: scale(0.9);}
+    100% {opacity: 1; transform: scale(1.1);}
+}
+
+/* Distinctive top border on each card */
+.service-card:nth-child(1) {
+    border-top: 6px solid #4FACFE; /* Blue */
+}
+
+.service-card:nth-child(2) {
+    border-top: 6px solid #BA68C8; /* Purple */
+}
+
+.service-card:nth-child(3) {
+    border-top: 6px solid #1DE9B6; /* Teal */
+}
+
+.service-card h3 {
+    font-size: 1.5em;
+    margin-bottom: 15px;
+    color: #1a1a1a;
+}
+
+.service-card p {
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.service-btn {
+    background: linear-gradient(135deg, #0066ff, #6a5ae0);
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 25px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.service-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,102,255,0.4);
+}
+
+/* Section Styles */
+.tts-section, .stt-section, .doc-section, .feedback-section {
+    padding: 80px 20px;
+    background: #f7f9fc;
+}
+
+.tts-section .container, .stt-section .container, .doc-section .container, .feedback-section .container {
+    max-width: 800px;
+}
+
+.tts-section h2, .stt-section h2, .doc-section h2, .feedback-section h2 {
+    text-align: center;
+    font-size: 2.5em;
+    margin-bottom: 40px;
+    color: #1a1a1a;
+}
+
+/* TTS Box */
+.tts-box {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    margin-bottom: 30px;
+}
+
+.tts-box textarea {
+    width: 100%;
+    height: 150px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    font-size: 1.1em;
+    font-family: 'Inter', sans-serif;
+    resize: vertical;
+    margin-bottom: 10px;
+    transition: border-color 0.3s ease;
+}
+
+.tts-box textarea:focus {
+    outline: none;
+    border-color: #0066ff;
+}
+
+.convert-btn {
+    background: linear-gradient(135deg, #0066ff, #6a5ae0);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.convert-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,102,255,0.4);
+}
+
+/* Record Button */
+.record-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    font-size: 1.2em;
+    font-weight: 600;
+    cursor: pointer;
+    margin: 0 auto 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(220,53,69,0.3);
+}
+
+.record-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(220,53,69,0.4);
+}
+
+.record-btn i {
+    font-size: 2em;
+    margin-bottom: 5px;
+}
+
+/* Upload Box */
+.upload-box {
+    border: 2px dashed #0066ff;
+    border-radius: 15px;
+    padding: 40px 20px;
+    text-align: center;
+    background: white;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    margin-bottom: 30px;
+}
+
+.upload-box:hover {
+    background: #f0f4ff;
+    border-color: #6a5ae0;
+}
+
+.upload-icon {
+    font-size: 3em;
+    color: #0066ff;
+    margin-bottom: 15px;
+}
+
+.upload-box p {
+    color: #666;
+    font-size: 1.1em;
+}
+
+.upload-box input[type="file"] {
+    display: none;
+}
+
+/* Feedback Section */
+.feedback-section form {
+    background: white;
+    border-radius: 15px;
+    padding: 30px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.feedback-section textarea {
+    width: 100%;
+    height: 120px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 15px;
+    font-family: 'Inter', sans-serif;
+    font-size: 1em;
+    margin-bottom: 20px;
+    resize: vertical;
+}
+
+.rating-stars {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.star {
+    font-size: 2em;
+    color: #ddd;
+    cursor: pointer;
+    margin: 0 5px;
+    transition: color 0.3s ease;
+}
+
+.star:hover, .star.active {
+    color: #ffc107;
+}
+
+.submit-btn {
+    background: linear-gradient(135deg, #0066ff, #6a5ae0);
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    border-radius: 25px;
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0,102,255,0.4);
+}
+
+/* Footer */
+.footer {
+    background: #1a1a1a;
+    color: white;
+    padding: 40px 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    margin-bottom: 20px;
+}
+
+.footer p {
+    margin-bottom: 10px;
+    opacity: 0.8;
+}
+
+.social-icons {
+    margin-top: 20px;
+}
+
+.social-icons a {
+    color: white;
+    font-size: 1.5em;
+    margin: 0 15px;
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: #0066ff;
+}
+
+/* Speech to Text Textarea Styles */
+#stt-text {
+    width: 100%;
+    min-height: 200px;
+    font-size: 18px;
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    padding: 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 10px;
+    resize: vertical;
+    overflow-y: auto;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5em;
+    }
+
+    .hero-tagline {
+        font-size: 1.2em;
+    }
+
+    .services-section .row {
+        flex-direction: column;
+    }
+
+    .service-card {
+        margin-bottom: 20px;
+    }
+
+    .record-btn {
+        width: 100px;
+        height: 100px;
+        font-size: 1em;
+    }
+
+    .upload-box {
+        padding: 30px 15px;
+    }
+
+    #stt-text {
+        font-size: 16px;
+        min-height: 150px;
+    }
+}
